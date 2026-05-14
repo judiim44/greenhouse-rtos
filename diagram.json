@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Greenhouse Controller",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 200, "left": -200, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 50, "left": 300, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -150,
+      "left": 200,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 50,
+      "left": -200,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 350,
+      "left": -150,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 350,
+      "left": 100,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3",   "pot1:VCC",  "red",    [] ],
+    [ "esp:GND.1", "pot1:GND",  "black",  [] ],
+    [ "esp:34",    "pot1:SIG",  "green",  [] ],
+
+    [ "esp:3V3",   "dht1:VCC",  "red",    [] ],
+    [ "esp:GND.2", "dht1:GND",  "black",  [] ],
+    [ "esp:4",     "dht1:SDA",  "yellow", [] ],
+
+    [ "esp:3V3",   "oled1:VCC", "red",    [] ],
+    [ "esp:GND.3", "oled1:GND", "black",  [] ],
+    [ "esp:21",    "oled1:SDA", "blue",   [] ],
+    [ "esp:22",    "oled1:SCL", "purple", [] ],
+
+    [ "esp:32",    "btn1:1.l",  "violet", [] ],
+    [ "esp:GND.1", "btn1:2.r",  "black",  [] ],
+
+    [ "esp:26",    "bz1:1",     "orange", [] ],
+    [ "esp:GND.1", "bz1:2",     "black",  [] ],
+
+    [ "esp:27",    "led1:A",    "cyan",   [] ],
+    [ "esp:GND.1", "led1:C",    "black",  [] ]
+  ],
+  "dependencies": {}
+}
